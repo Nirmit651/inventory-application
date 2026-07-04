@@ -1,0 +1,13 @@
+{
+  "watch": [
+    "app.js",
+    "controllers",
+    "db",
+    "views"
+  ],
+  "legacyWatch": true,
+  "ext": "js,ejs,json,css",
+  "ignore": [
+    "node_modules"
+  ]
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | Fresh Market Inventory</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <%- include('header')%>
+    
+    <main class="shell">
+        <section class="hero">
+            <h1>Categories</h1>
+            <p>Organize the market shelves by department, from crisp produce to chilled dairy.</p>
+        </section>
+
+        <section class="catalog-grid">
+            <% categories.forEach((category) => { %>
+                <article class="catalog-card">
+                    <h2><%= category.name %></h2>
+                    <% if (category.description) { %>
+                        <p><%= category.description %></p>
+                    <% } %>
+                </article>
+            <% }) %>
+        </section>
+    </main>
+</body>
+</html>

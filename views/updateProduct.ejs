@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Product</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+    <%- include('header')%>
+
+    <main class="shell">
+    <section class="form-card">
+    <h1 class="page-title">Update Product</h1>
+    <p class="page-subtitle">Refresh the item details, category, and shelf information.</p>
+
+    <% if (locals.errors) { %>
+    <ul class="error-list">
+        <% errors.forEach(function(error) { %>
+        <li><%= error.msg %></li>
+        <% }); %>
+    </ul>
+    <% } %>
+
+  <form action="/products/<%= currentProduct.id %>/update" method="POST">
+    <label for="name">Name: </label>
+    <input type="text" name="name" id="name" placeholder="Orange Juice" required value="<%=currentProduct.name%>" >
+
+    <label for="brand">Brand: </label>
+    <input type="text" name="brand" id="brand" placeholder="Tropicana" required value="<%=currentProduct.brand%>" >
+
+    <label for="price">Price: </label>
+    <input type="number" step="0.01" name="price" id="price" placeholder="2.99" required value="<%=currentProduct.price%>" >
+
+    <label for="stock">stock: </label>
+    <input type="number" min="0" max="999" name="stock" id="stock" placeholder="5" required value="<%=currentProduct.stock%>">
+    
+    <label for="unit">Unit (size): </label>
+    <input type="text" maxlength="15" name="unit" id="unit" placeholder="52 oz" required value="<%=currentProduct.unit%>">    
+    
+    <label for="description">Description: </label>
+    <input type="text" maxlength="250" name="description" id="description" required value="<%=currentProduct.description%>">
+
+    <label for="category_id">Category:</label>
+    <select name="category_id" id="category_id">
+    <% categories.forEach((category) => { %>
+        <option
+        value="<%= category.id %>"
+        <%= String(category.id) === String(currentProduct.category_id) ? "selected" : "" %>
+        >
+        <%= category.name %>
+        </option>
+    <% }) %>
+    </select>
+
+    <button type="submit">Submit</button>
+  </form>
+  </section>
+  </main>
+</body>
+</html>
